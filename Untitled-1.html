@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Fashion Lookbook</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+        <style>
+            /* ====== RESET ====== */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                color: #333;
+                background: #fafafa;
+            }
+
+            /* ====== NAVBAR ====== */
+            header {
+                background: #111;
+                color: #fff;
+                padding: 14px 5%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+
+            header h1 {
+                letter-spacing: 2px;
+                font-size: 22px;
+            }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                gap: 20px;
+                align-items: center;
+            }
+
+            nav a {
+                color: #fff;
+                text-decoration: none;
+                font-size: 15px;
+                transition: opacity .2s;
+            }
+
+            nav a:hover {
+                opacity: .8;
+            }
+
+            /* Wishlist nav badge */
+            #nav-wishlist-btn {
+                background: none;
+                border: 1.5px solid rgba(255,255,255,0.4);
+                border-radius: 20px;
+                color: #fff;
+                font-size: 13px;
+                padding: 5px 14px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                transition: all .2s;
+            }
+
+            #nav-wishlist-btn:hover {
+                background: rgba(255,255,255,0.12);
+            }
+
+            #wishlist-count {
+                background: #ff6f61;
+                color: #fff;
+                border-radius: 50%;
+                width: 18px;
+                height: 18px;
+                font-size: 10px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* ====== HERO ====== */
+            .hero {
+                height: 70vh;
+                background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: #fff;
+                padding: 0 5%;
+            }
+
+            .hero h2 {
+                font-size: clamp(28px,5vw,56px);
+                background: rgba(0,0,0,.55);
+                padding: 16px 28px;
+                border-radius: 12px;
+                letter-spacing: 2px;
+            }
+
+            /* ====== SECTIONS ====== */
+            section {
+                padding: 56px 6% 40px;
+            }
+
+            .section-title {
+                font-size: 28px;
+                text-align: center;
+                margin-bottom: 22px;
+                color: #222;
+            }
+
+            .section-sub {
+                text-align: center;
+                color: #666;
+                margin-bottom: 10px;
+            }
+
+            /* ====== GALLERY ====== */
+            .gallery {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+                gap: 18px;
+            }
+
+            .gallery img {
+                width: 100%;
+                aspect-ratio: 4/5;
+                object-fit: cover;
+                border-radius: 14px;
+                transition: transform .3s,box-shadow .3s;
+            }
+
+            .gallery img:hover {
+                transform: scale(1.03);
+                box-shadow: 0 10px 22px rgba(0,0,0,.18);
+            }
+
+            /* ====== STYLE CARDS ====== */
+            .tips-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+                gap: 20px;
+            }
+
+            .tip-card {
+                background: #fff;
+                border-radius: 14px;
+                overflow: hidden;
+                box-shadow: 0 6px 18px rgba(0,0,0,.08);
+                transition: transform .25s ease;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+            }
+
+            .tip-card:hover {
+                transform: translateY(-6px);
+            }
+
+            .tip-card img {
+                width: 100%;
+                aspect-ratio: 4/5;
+                object-fit: cover;
+            }
+
+            .tip-body {
+                padding: 14px 14px 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                flex: 1;
+            }
+
+            .tip-title {
+                font-size: 15px;
+                color: #ff6f61;
+                font-weight: 600;
+            }
+
+            .tip-text {
+                font-size: 13px;
+                line-height: 1.45;
+                color: #444;
+            }
+
+            .rating {
+                font-size: 15px;
+                color: gold;
+                letter-spacing: 1px;
+            }
+
+            /* ====== WISHLIST HEART BUTTON ====== */
+            .wish-btn {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.92);
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 17px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+                transition: transform .2s, background .2s;
+                z-index: 10;
+            }
+
+            .wish-btn:hover {
+                transform: scale(1.18);
+            }
+
+            .wish-btn.wishlisted {
+                background: #fff0ef;
+            }
+
+            .wish-btn.wishlisted .heart-icon {
+                filter: none;
+            }
+
+            .heart-icon {
+                transition: transform .2s;
+            }
+
+            .wish-btn.pop .heart-icon {
+                animation: heartpop .35s ease;
+            }
+
+            @keyframes heartpop {
+                0% {
+                    transform: scale(1)
+                }
+
+                40% {
+                    transform: scale(1.5)
+                }
+
+                70% {
+                    transform: scale(0.85)
+                }
+
+                100% {
+                    transform: scale(1)
+                }
+            }
+
+            /* ====== CARD ACTIONS ROW ====== */
+            .card-actions {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                padding: 8px 14px 12px;
+                border-top: 1px solid #f0f0f0;
+                margin-top: 4px;
+            }
+
+            .review-btn {
+                flex: 1;
+                font-size: 12px;
+                color: #888;
+                background: #f7f7f7;
+                border: 1px solid #eee;
+                border-radius: 20px;
+                padding: 5px 10px;
+                cursor: pointer;
+                transition: all .2s;
+                text-align: center;
+                font-family: Arial, sans-serif;
+            }
+
+            .review-btn:hover {
+                background: #ff6f61;
+                color: #fff;
+                border-color: #ff6f61;
+            }
+
+            .avg-stars {
+                font-size: 12px;
+                color: #aaa;
+                white-space: nowrap;
+            }
+
+            .avg-stars span {
+                color: #f4a623;
+                font-size: 13px;
+            }
+
+            /* ====== REVIEW MODAL ====== */
+            .modal-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 8000;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .modal-overlay.show {
+                display: flex;
+            }
+
+            .modal-box {
+                background: #fff;
+                border-radius: 18px;
+                padding: 28px;
+                width: 100%;
+                max-width: 440px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+                animation: modalIn .28s cubic-bezier(.34,1.3,.64,1);
+            }
+
+            @keyframes modalIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.93) translateY(16px)
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none
+                }
+            }
+
+            .modal-title {
+                font-size: 18px;
+                font-weight: 700;
+                color: #222;
+                margin-bottom: 4px;
+            }
+
+            .modal-outfit {
+                font-size: 13px;
+                color: #ff6f61;
+                margin-bottom: 18px;
+                font-weight: 600;
+            }
+
+            .modal-label {
+                font-size: 13px;
+                color: #555;
+                margin-bottom: 6px;
+                font-weight: 500;
+            }
+
+            /* Star picker */
+            .star-picker {
+                display: flex;
+                gap: 6px;
+                margin-bottom: 18px;
+            }
+
+            .star-pick {
+                font-size: 28px;
+                cursor: pointer;
+                color: #ddd;
+                transition: color .15s, transform .15s;
+                line-height: 1;
+            }
+
+            .star-pick:hover, .star-pick.active {
+                color: #f4a623;
+                transform: scale(1.15);
+            }
+
+            .modal-name-input, .modal-textarea {
+                width: 100%;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px 12px;
+                font-size: 14px;
+                font-family: Arial, sans-serif;
+                outline: none;
+                transition: border-color .2s;
+                resize: none;
+                margin-bottom: 14px;
+            }
+
+            .modal-name-input:focus, .modal-textarea:focus {
+                border-color: #ff6f61;
+            }
+
+            .modal-textarea {
+                height: 80px;
+            }
+
+            .modal-actions {
+                display: flex;
+                gap: 10px;
+                justify-content: flex-end;
+            }
+
+            .modal-cancel {
+                background: #f5f5f5;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 20px;
+                cursor: pointer;
+                font-size: 14px;
+                color: #666;
+                transition: background .2s;
+            }
+
+            .modal-cancel:hover {
+                background: #eee;
+            }
+
+            .modal-submit {
+                background: #ff6f61;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 22px;
+                cursor: pointer;
+                font-size: 14px;
+                color: #fff;
+                font-weight: 600;
+                transition: background .2s;
+            }
+
+            .modal-submit:hover {
+                background: #e6554d;
+            }
+
+            /* ====== REVIEWS DISPLAY ====== */
+            .reviews-list {
+                margin-top: 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .review-item {
+                background: #fafafa;
+                border-radius: 10px;
+                padding: 10px 12px;
+                border: 1px solid #f0f0f0;
+                font-size: 13px;
+            }
+
+            .review-item-header {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 4px;
+            }
+
+            .reviewer-name {
+                font-weight: 600;
+                color: #333;
+            }
+
+            .reviewer-stars {
+                color: #f4a623;
+                font-size: 12px;
+            }
+
+            .reviewer-date {
+                color: #aaa;
+                font-size: 11px;
+                margin-left: auto;
+            }
+
+            .reviewer-text {
+                color: #555;
+                line-height: 1.4;
+            }
+
+            .no-reviews {
+                text-align: center;
+                color: #bbb;
+                font-size: 13px;
+                padding: 10px 0;
+            }
+
+            /* ====== WISHLIST PANEL ====== */
+            #wishlist-panel {
+                position: fixed;
+                top: 0;
+                right: -420px;
+                width: 400px;
+                height: 100vh;
+                background: #fff;
+                z-index: 9000;
+                box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+                display: flex;
+                flex-direction: column;
+                transition: right .35s cubic-bezier(.34,1.1,.64,1);
+                font-family: Arial, sans-serif;
+            }
+
+            #wishlist-panel.open {
+                right: 0;
+            }
+
+            .wl-header {
+                padding: 20px 22px 16px;
+                background: #111;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-shrink: 0;
+            }
+
+            .wl-header h2 {
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+
+            .wl-close {
+                background: none;
+                border: none;
+                color: #fff;
+                font-size: 22px;
+                cursor: pointer;
+                opacity: .7;
+                transition: opacity .2s;
+            }
+
+            .wl-close:hover {
+                opacity: 1;
+            }
+
+            .wl-body {
+                flex: 1;
+                overflow-y: auto;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .wl-empty {
+                text-align: center;
+                padding: 60px 20px;
+                color: #bbb;
+            }
+
+            .wl-empty-icon {
+                font-size: 48px;
+                margin-bottom: 12px;
+            }
+
+            .wl-empty p {
+                font-size: 14px;
+            }
+
+            .wl-item {
+                display: flex;
+                gap: 12px;
+                align-items: flex-start;
+                border: 1px solid #f0f0f0;
+                border-radius: 12px;
+                padding: 12px;
+                background: #fff;
+                transition: box-shadow .2s;
+            }
+
+            .wl-item:hover {
+                box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            }
+
+            .wl-item-img {
+                width: 64px;
+                height: 80px;
+                border-radius: 8px;
+                object-fit: cover;
+                flex-shrink: 0;
+                background: #f0f0f0;
+            }
+
+            .wl-item-info {
+                flex: 1;
+            }
+
+            .wl-item-title {
+                font-size: 13px;
+                font-weight: 600;
+                color: #ff6f61;
+                margin-bottom: 4px;
+                line-height: 1.3;
+            }
+
+            .wl-item-desc {
+                font-size: 12px;
+                color: #666;
+                line-height: 1.4;
+            }
+
+            .wl-item-remove {
+                background: none;
+                border: none;
+                font-size: 18px;
+                cursor: pointer;
+                color: #ccc;
+                padding: 0 4px;
+                transition: color .2s;
+                flex-shrink: 0;
+            }
+
+            .wl-item-remove:hover {
+                color: #ff6f61;
+            }
+
+            .wl-footer {
+                padding: 14px 16px;
+                border-top: 1px solid #f0f0f0;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+            .wl-clear {
+                background: none;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 8px 20px;
+                cursor: pointer;
+                font-size: 13px;
+                color: #888;
+                transition: all .2s;
+            }
+
+            .wl-clear:hover {
+                background: #ff6f61;
+                color: #fff;
+                border-color: #ff6f61;
+            }
+
+            /* Overlay behind wishlist panel */
+            #wl-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.3);
+                z-index: 8999;
+            }
+
+            #wl-overlay.show {
+                display: block;
+            }
+
+            /* Toast notification */
+            #toast {
+                position: fixed;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                background: #111;
+                color: #fff;
+                padding: 10px 22px;
+                border-radius: 24px;
+                font-size: 13px;
+                font-family: Arial, sans-serif;
+                opacity: 0;
+                transition: all .3s;
+                z-index: 9999;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+
+            #toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            /* ====== FOOTER ====== */
+            footer {
+                background: #111;
+                color: #fff;
+                text-align: center;
+                padding: 18px;
+                margin-top: 40px;
+            }
+
+            .divider {
+                height: 1px;
+                background: #eee;
+                margin: 26px 0;
+            }
+
+            /* ====== CONTACT ====== */
+            .contact-wrapper {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 40px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .contact-left {
+                flex: 1;
+                min-width: 280px;
+                line-height: 1.8;
+                font-size: 16px;
+                color: #444;
+            }
+
+            .contact-left h2 {
+                font-size: 28px;
+                font-weight: 700;
+                color: #222;
+                margin-bottom: 10px;
+            }
+
+            .contact-left p {
+                margin-bottom: 15px;
+            }
+
+            .contact-left a {
+                color: #ff6f61;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+            .contact-left a:hover {
+                text-decoration: underline;
+            }
+
+            .contact-right {
+                flex: 1;
+                min-width: 320px;
+            }
+
+            .contact-right form {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .contact-right label {
+                font-weight: 500;
+                margin-bottom: 6px;
+                color: #333;
+            }
+
+            .contact-right input, .contact-right textarea {
+                padding: 10px 12px;
+                margin-bottom: 18px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                font-size: 15px;
+                transition: all .3s ease;
+                outline: none;
+            }
+
+            .contact-right input:focus, .contact-right textarea:focus {
+                border-color: #ff6f61;
+                box-shadow: 0 0 6px rgba(255,111,97,.3);
+            }
+
+            .contact-right button {
+                background-color: #ff6f61;
+                color: #fff;
+                font-size: 16px;
+                padding: 12px 0;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background .3s ease;
+            }
+
+            .contact-right button:hover {
+                background-color: #e6554d;
+            }
+
+            @media (max-width: 768px) {
+                .contact-wrapper {
+                    flex-direction:column;
+                }
+
+                #wishlist-panel {
+                    width: 100%;
+                    right: -100%;
+                }
+            }
+
+            /* ================================================================
+       ADVANCED CHATBOX
+    ================================================================ */
+            :root {
+                --chat-bg: #0f0f0f;
+                --chat-surface: #1a1a1a;
+                --chat-surface2: #222222;
+                --chat-border: rgba(255,255,255,0.08);
+                --chat-accent: #c9a96e;
+                --chat-accent2: #e8c99a;
+                --chat-text: #f0ebe2;
+                --chat-muted: #8a8278;
+                --chat-user-bg: #c9a96e;
+                --chat-bot-bg: #262626;
+                --chat-input-bg: #1e1e1e;
+                --radius: 18px;
+                --radius-sm: 10px;
+            }
+
+            #chat-fab {
+                position: fixed;
+                bottom: 28px;
+                right: 28px;
+                width: 58px;
+                height: 58px;
+                border-radius: 50%;
+                background: linear-gradient(135deg,#c9a96e,#a07840);
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 8px 32px rgba(201,169,110,0.4);
+                z-index: 9999;
+                transition: transform 0.3s cubic-bezier(.34,1.56,.64,1),box-shadow 0.3s;
+            }
+
+            #chat-fab:hover {
+                transform: scale(1.1);
+                box-shadow: 0 12px 40px rgba(201,169,110,0.55);
+            }
+
+            #chat-fab.open {
+                transform: scale(0.9) rotate(15deg);
+            }
+
+            #chat-fab svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .fab-badge {
+                position: absolute;
+                top: -3px;
+                right: -3px;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #ff6f61;
+                border: 2px solid #fafafa;
+                font-size: 10px;
+                color: #fff;
+                font-family: 'DM Sans',sans-serif;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 500;
+                animation: pulse-badge 2s infinite;
+            }
+
+            @keyframes pulse-badge {
+                0%,100% {
+                    transform: scale(1)
+                }
+
+                50% {
+                    transform: scale(1.15)
+                }
+            }
+
+            #chat-panel {
+                position: fixed;
+                bottom: 100px;
+                right: 28px;
+                width: 380px;
+                max-height: 620px;
+                background: var(--chat-bg);
+                border-radius: 24px;
+                border: 1px solid var(--chat-border);
+                box-shadow: 0 24px 80px rgba(0,0,0,0.5),0 0 0 1px rgba(201,169,110,0.1);
+                z-index: 9998;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                font-family: 'DM Sans',sans-serif;
+                opacity: 0;
+                transform: translateY(24px) scale(0.96);
+                pointer-events: none;
+                transition: opacity 0.3s ease,transform 0.35s cubic-bezier(.34,1.3,.64,1);
+            }
+
+            #chat-panel.open {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                pointer-events: all;
+            }
+
+            .cp-header {
+                padding: 18px 20px 16px;
+                background: var(--chat-surface);
+                border-bottom: 1px solid var(--chat-border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-shrink: 0;
+            }
+
+            .cp-header-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .cp-avatar-wrap {
+                position: relative;
+            }
+
+            .cp-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg,#c9a96e,#8a5e2e);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Cormorant Garamond',serif;
+                font-style: italic;
+                font-size: 18px;
+                color: #f5f0e8;
+                letter-spacing: 0.5px;
+                flex-shrink: 0;
+            }
+
+            .cp-online {
+                position: absolute;
+                bottom: 1px;
+                right: 1px;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: #4ade80;
+                border: 2px solid var(--chat-surface);
+            }
+
+            .cp-name {
+                font-size: 15px;
+                font-weight: 500;
+                color: var(--chat-text);
+                letter-spacing: 0.2px;
+            }
+
+            .cp-status {
+                font-size: 11px;
+                color: var(--chat-accent);
+                letter-spacing: 0.5px;
+                font-weight: 300;
+            }
+
+            .cp-actions {
+                display: flex;
+                gap: 6px;
+            }
+
+            .cp-action-btn {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: var(--chat-surface2);
+                border: 1px solid var(--chat-border);
+                color: var(--chat-muted);
+                font-size: 14px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+            }
+
+            .cp-action-btn:hover {
+                background: var(--chat-border);
+                color: var(--chat-text);
+            }
+
+            .cp-messages {
+                flex: 1;
+                overflow-y: auto;
+                padding: 20px 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(255,255,255,0.08) transparent;
+            }
+
+            .cp-messages::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .cp-messages::-webkit-scrollbar-thumb {
+                background: rgba(255,255,255,0.1);
+                border-radius: 2px;
+            }
+
+            .date-divider {
+                text-align: center;
+                font-size: 10px;
+                color: var(--chat-muted);
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin: 8px 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .date-divider::before,.date-divider::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: var(--chat-border);
+            }
+
+            .cm {
+                display: flex;
+                gap: 8px;
+                align-items: flex-end;
+                margin-bottom: 2px;
+            }
+
+            .cm.user {
+                flex-direction: row-reverse;
+            }
+
+            .cm+.cm.bot {
+                margin-top: 2px;
+            }
+
+            .cm+.cm.user {
+                margin-top: 10px;
+            }
+
+            .cm.bot+.cm.user {
+                margin-top: 10px;
+            }
+
+            .cm-av {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                flex-shrink: 0;
+                background: linear-gradient(135deg,#c9a96e,#8a5e2e);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Cormorant Garamond',serif;
+                font-style: italic;
+                font-size: 11px;
+                color: #f5f0e8;
+                margin-bottom: 2px;
+            }
+
+            .cm-av.u {
+                background: linear-gradient(135deg,#555,#333);
+                font-family: 'DM Sans',sans-serif;
+                font-style: normal;
+                font-size: 9px;
+                letter-spacing: 0.3px;
+                color: #ccc;
+            }
+
+            .cm-av.hidden {
+                visibility: hidden;
+            }
+
+            .cm-col {
+                display: flex;
+                flex-direction: column;
+                max-width: 78%;
+            }
+
+            .cm.user .cm-col {
+                align-items: flex-end;
+            }
+
+            .cm-bubble {
+                padding: 10px 14px;
+                border-radius: 18px;
+                font-size: 13.5px;
+                line-height: 1.55;
+                font-weight: 400;
+                animation: msgIn 0.28s cubic-bezier(.34,1.3,.64,1) both;
+            }
+
+            @keyframes msgIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(6px) scale(0.97)
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none
+                }
+            }
+
+            .bot-b {
+                background: var(--chat-bot-bg);
+                color: var(--chat-text);
+                border-bottom-left-radius: 5px;
+                border: 1px solid var(--chat-border);
+            }
+
+            .usr-b {
+                background: var(--chat-user-bg);
+                color: #1a0f00;
+                border-bottom-right-radius: 5px;
+                font-weight: 500;
+            }
+
+            .cm-time {
+                font-size: 9.5px;
+                color: var(--chat-muted);
+                margin-top: 4px;
+                padding: 0 4px;
+            }
+
+            .typing-row {
+                display: flex;
+                gap: 8px;
+                align-items: flex-end;
+                margin-top: 4px;
+            }
+
+            .typing-bubble {
+                background: var(--chat-bot-bg);
+                border: 1px solid var(--chat-border);
+                border-radius: 18px;
+                border-bottom-left-radius: 5px;
+                padding: 12px 16px;
+                display: flex;
+                gap: 5px;
+                align-items: center;
+                animation: msgIn 0.2s ease both;
+            }
+
+            .tdot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--chat-muted);
+                animation: tbounce 1.3s ease-in-out infinite;
+            }
+
+            .tdot:nth-child(2) {
+                animation-delay: 0.18s;
+            }
+
+            .tdot:nth-child(3) {
+                animation-delay: 0.36s;
+            }
+
+            @keyframes tbounce {
+                0%,60%,100% {
+                    transform: translateY(0)
+                }
+
+                30% {
+                    transform: translateY(-5px)
+                }
+            }
+
+            .cp-chips {
+                padding: 8px 16px 14px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+                flex-shrink: 0;
+            }
+
+            .chip {
+                font-family: 'DM Sans',sans-serif;
+                font-size: 12px;
+                font-weight: 400;
+                padding: 7px 14px;
+                border-radius: 20px;
+                border: 1px solid rgba(201,169,110,0.35);
+                background: rgba(201,169,110,0.07);
+                color: var(--chat-accent2);
+                cursor: pointer;
+                transition: all 0.2s;
+                white-space: nowrap;
+                letter-spacing: 0.2px;
+            }
+
+            .chip:hover {
+                background: var(--chat-accent);
+                color: #1a0f00;
+                border-color: var(--chat-accent);
+                transform: translateY(-1px);
+            }
+
+            .chip:active {
+                transform: scale(0.97);
+            }
+
+            .chip.vibe-casual {
+                border-color: rgba(99,179,237,0.4);
+                background: rgba(99,179,237,0.07);
+                color: #90cdf4;
+            }
+
+            .chip.vibe-glam {
+                border-color: rgba(246,135,179,0.4);
+                background: rgba(246,135,179,0.07);
+                color: #fbb6ce;
+            }
+
+            .chip.vibe-ethnic {
+                border-color: rgba(252,196,96,0.4);
+                background: rgba(252,196,96,0.07);
+                color: #fbd38d;
+            }
+
+            .chip.vibe-formal {
+                border-color: rgba(154,230,180,0.4);
+                background: rgba(154,230,180,0.07);
+                color: #9ae6b4;
+            }
+
+            .chip.vibe-couple {
+                border-color: rgba(252,129,129,0.4);
+                background: rgba(252,129,129,0.07);
+                color: #feb2b2;
+            }
+
+            .chip.vibe-casual:hover {
+                background: #63b3ed;
+                color: #0a1929;
+                border-color: #63b3ed;
+            }
+
+            .chip.vibe-glam:hover {
+                background: #f687b3;
+                color: #4a0025;
+                border-color: #f687b3;
+            }
+
+            .chip.vibe-ethnic:hover {
+                background: #f6c460;
+                color: #3d2000;
+                border-color: #f6c460;
+            }
+
+            .chip.vibe-formal:hover {
+                background: #68d391;
+                color: #0a2218;
+                border-color: #68d391;
+            }
+
+            .chip.vibe-couple:hover {
+                background: #fc8181;
+                color: #3d0000;
+                border-color: #fc8181;
+            }
+
+            .cp-input-row {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                padding: 14px 16px;
+                border-top: 1px solid var(--chat-border);
+                background: var(--chat-surface);
+                flex-shrink: 0;
+            }
+
+            .cp-input {
+                flex: 1;
+                background: var(--chat-input-bg);
+                border: 1px solid var(--chat-border);
+                border-radius: 22px;
+                padding: 10px 16px;
+                font-family: 'DM Sans',sans-serif;
+                font-size: 13px;
+                font-weight: 400;
+                color: var(--chat-text);
+                outline: none;
+                transition: border-color 0.2s;
+            }
+
+            .cp-input::placeholder {
+                color: var(--chat-muted);
+                font-style: italic;
+                font-family: 'Cormorant Garamond',serif;
+                font-size: 14px;
+            }
+
+            .cp-input:focus {
+                border-color: rgba(201,169,110,0.5);
+            }
+
+            .cp-send {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                background: linear-gradient(135deg,#c9a96e,#a07840);
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: transform 0.2s,box-shadow 0.2s;
+                box-shadow: 0 4px 12px rgba(201,169,110,0.3);
+            }
+
+            .cp-send:hover {
+                transform: scale(1.08);
+                box-shadow: 0 6px 18px rgba(201,169,110,0.45);
+            }
+
+            .cp-send:active {
+                transform: scale(0.95);
+            }
+
+            .suggestion-card {
+                background: var(--chat-surface2);
+                border: 1px solid var(--chat-border);
+                border-radius: 14px;
+                padding: 12px 14px;
+                margin-top: 6px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                animation: msgIn 0.3s ease both;
+            }
+
+            .sc-label {
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                color: var(--chat-accent);
+                font-weight: 500;
+            }
+
+            .sc-title {
+                font-size: 14px;
+                color: var(--chat-text);
+                font-weight: 500;
+            }
+
+            .sc-desc {
+                font-size: 12px;
+                color: var(--chat-muted);
+                line-height: 1.45;
+            }
+
+            .sc-link {
+                font-size: 12px;
+                color: var(--chat-accent);
+                cursor: pointer;
+                margin-top: 2px;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .sc-link:hover {
+                color: var(--chat-accent2);
+            }
+
+            .reaction-row {
+                display: flex;
+                gap: 8px;
+                margin-top: 6px;
+                padding: 0 2px;
+            }
+
+            .reaction-btn {
+                font-size: 11px;
+                color: var(--chat-muted);
+                background: none;
+                border: 1px solid var(--chat-border);
+                border-radius: 12px;
+                padding: 3px 9px;
+                cursor: pointer;
+                transition: all 0.15s;
+                font-family: 'DM Sans',sans-serif;
+            }
+
+            .reaction-btn:hover {
+                border-color: var(--chat-accent);
+                color: var(--chat-accent);
+            }
+
+            .reaction-btn.active {
+                background: rgba(201,169,110,0.15);
+                border-color: var(--chat-accent);
+                color: var(--chat-accent);
+            }
+
+            @media (max-width: 480px) {
+                #chat-panel {
+                    width:calc(100vw - 24px);
+                    right: 12px;
+                    bottom: 90px;
+                }
+            }
+           #skin-analyzer {
+  text-align: center;
+  padding: 40px;
+  background: #fff;
+}
+
+.color-box {
+  width: 50px;
+  height: 50px;
+  display: inline-block;
+  margin: 5px;
+  border-radius: 6px;
+}
+
+.avoid-box {
+  width: 50px;
+  height: 50px;
+  display: inline-block;
+  margin: 5px;
+  border: 2px solid red;
+  border-radius: 6px;
+}
+        </style>
+    </head>
+    <body>
+        <!-- NAVBAR -->
+        <header>
+            <h1>Lookbook</h1>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+                    <li>
+                        <a href="#lookbook">Collections</a>
+                    </li>
+                    <li>
+                        <a href="#style">Style Tips</a>
+                    </li>
+                    <li>
+                        <a href="#ethnic">Ethnic</a>
+                    </li>
+                    <li>
+                        <a href="#western">Western</a>
+                    </li>
+                    <li>
+                        <button id="nav-wishlist-btn" onclick="openWishlist()">
+                            ♡ Wishlist <span id="wishlist-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <h2>Fashion That Speaks</h2>
+        </section>
+        <!-- COLLECTIONS -->
+        <section id="lookbook">
+            <h2 class="section-title">Our Collections</h2>
+            <p class="section-sub">A quick peek into the looks you'll love</p>
+            <div class="gallery">
+                <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.17 PM (3).jpeg" alt="Look 1">
+                <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.16 PM (3).jpeg" alt="Look 2">
+                <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.04 PM (2).jpeg" alt="Look 3">
+                <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.03 PM (1).jpeg" alt="Look 4">
+                <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.10 PM (3).jpeg" alt="Look 5">
+                <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.16.26 PM.jpeg" alt="Look 6">
+            </div>
+        </section>
+        <div class="divider"></div>
+        <!-- STYLE TIPS -->
+        <section class="style-tips" id="style">
+            <h2 class="section-title">Outfits &amp;Color Combinations</h2>
+            <p class="section-sub">Curated picks with smart color pairing and quick ratings</p>
+        </section>
+        <!-- WESTERN -->
+        <section id="western">
+            <h2 class="section-title">Western Wear — 25 Styles</h2>
+            <div class="tips-grid" id="western-grid">
+                <div class="tip-card" data-id="w1" data-title="Casual Streetwear (Blue on Blue)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.22 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.22 PM (1).jpeg" alt="Casual Streetwear">
+                    <div class="tip-body">
+                        <div class="tip-title">Casual Streetwear (Blue on Blue)</div>
+                        <div class="tip-text">A sky-blue shirt paired with navy wide-leg pants. Minimal, modern and perfectly balanced for a calm yet powerful everyday vibe.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w2" data-title="Bold Contrast (White + Black)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.21 PM (3).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.21 PM (3).jpeg" alt="Bold Contrast">
+                    <div class="tip-body">
+                        <div class="tip-title">Bold Contrast (White + Black)</div>
+                        <div class="tip-text">Effortless elegance - white knit crop sweater and black slit skirt styled with minimal accessories for a sleek, modern look.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w3" data-title="Soft Pastels (Black + Black)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.21 PM (4).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.21 PM (4).jpeg" alt="Soft Pastels">
+                    <div class="tip-body">
+                        <div class="tip-title">Soft Pastels (Black + Black)</div>
+                        <div class="tip-text">Edgy all-black style - sleek turtleneck, leather pants, and jacket for a bold, confident look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w4" data-title="Trendy Street Style (Black and White)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.21 PM (5).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.21 PM (5).jpeg" alt="Trendy Street">
+                    <div class="tip-body">
+                        <div class="tip-title">Trendy Street Style (Black and White)</div>
+                        <div class="tip-text">Black crop top with plaid trousers and white sneakers carry with minimal accessories.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w5" data-title="Casual Chic (White + Denim)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.20 PM (3).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.20 PM (3).jpeg" alt="Casual Chic">
+                    <div class="tip-body">
+                        <div class="tip-title">Casual Chic (White + Denim)</div>
+                        <div class="tip-text">White collared top paired with a high waisted denim maxi skirt for a fresh, timeless look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w6" data-title="Fresh Summer Vibe (Blue Tones)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.44 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.44 PM.jpeg" alt="Summer Vibe">
+                    <div class="tip-body">
+                        <div class="tip-title">Fresh Summer Vibe (Blue Tones)</div>
+                        <div class="tip-text">Blue printed top with a denim skirt and silver accessories for a cool, effortless look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w7" data-title="Stylish and Modern" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.45 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.45 PM.jpeg" alt="Stylish Modern">
+                    <div class="tip-body">
+                        <div class="tip-title">Stylish and Modern</div>
+                        <div class="tip-text">Fitted wrap top with flared sleeves paired with high waisted jeans for a chic everyday look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w8" data-title="Denim Elegance" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.45 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.45 PM (1).jpeg" alt="Denim Elegance">
+                    <div class="tip-body">
+                        <div class="tip-title">Denim Elegance</div>
+                        <div class="tip-text">Sleeveless belted jumpsuit paired with gold accessories and a mauve bag for a chic, polished look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w9" data-title="Soft Elegance (White + Blue)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.46 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.46 PM.jpeg" alt="Soft Elegance">
+                    <div class="tip-body">
+                        <div class="tip-title">Soft Elegance (White + Blue)</div>
+                        <div class="tip-text">Ivory wrap top with light-wash jeans and delicate accessories for a classy, effortless look.</div>
+                        <div class="rating">⭐⭐⭐☆☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w10" data-title="Romantic Charm (Pink + Blue)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.46 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 7.53.46 PM (1).jpeg" alt="Romantic Charm">
+                    <div class="tip-body">
+                        <div class="tip-title">Romantic Charm (Pink + Blue)</div>
+                        <div class="tip-text">Mauve off-shoulder top paired with wide-leg jeans and pastel accessories for a soft, feminine look.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w11" data-title="Chic Couple Look (Grey + White)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.50 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.50 PM.jpeg" alt="Chic Couple">
+                    <div class="tip-body">
+                        <div class="tip-title">Chic Couple Look (Grey + White)</div>
+                        <div class="tip-text">She in a puff-sleeve top and trousers, he in a sleek satin shirt; effortlessly modern and classy.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w12" data-title="Classy Couple Look (Black + White)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.50 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.50 PM (1).jpeg" alt="Classy Couple">
+                    <div class="tip-body">
+                        <div class="tip-title">Classy Couple Look (Black + White)</div>
+                        <div class="tip-text">Black off shoulder top with white trousers, he in a beige shirt with dark pants; simple, elegant and perfectly coordinated.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w13" data-title="Soft Elegant Couple (Blue Floral + Black)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.51 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.51 PM.jpeg" alt="Soft Couple">
+                    <div class="tip-body">
+                        <div class="tip-title">Soft Elegant Couple (Blue Floral + Black)</div>
+                        <div class="tip-text">She in a black floral dress and he in a black shirt with beige trousers; classy, fresh, and perfectly balanced.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w14" data-title="Chic Rust-Brown Coord Set" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.52 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.06.52 PM.jpeg" alt="Rust Brown">
+                    <div class="tip-body">
+                        <div class="tip-title">Chic Rust-Brown Coord Set</div>
+                        <div class="tip-text">Pair the sleek dress or relaxed tee with sneakers or heels for a versatile day-to-night look.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w15" data-title="Timeless Sophistication (Black + Navy)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.02 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.02 PM (2).jpeg" alt="Timeless">
+                    <div class="tip-body">
+                        <div class="tip-title">Timeless Sophistication (Black + Navy)</div>
+                        <div class="tip-text">A navy strapless gown and classic black suit duo designed for upscale events and unforgettable evenings.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w16" data-title="Cool Warmth (Maroon + Beige)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.06 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.06 PM (2).jpeg" alt="Cool Warmth">
+                    <div class="tip-body">
+                        <div class="tip-title">Cool Warmth (Maroon + Beige)</div>
+                        <div class="tip-text">Dark maroon polo shirt paired with beige slim-fit chinos and brown loafers — a rich, classy combo.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w17" data-title="Sunny Day (Olive + Grey)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.08 PM (3).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.08 PM (3).jpeg" alt="Sunny Day">
+                    <div class="tip-body">
+                        <div class="tip-title">Sunny Day (Olive + Grey)</div>
+                        <div class="tip-text">Olive green shirt styled with light grey trousers and brown shoes — subtle earthy tones that feel modern.</div>
+                        <div class="rating">⭐⭐⭐☆☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w18" data-title="Dark Smart Casual Menswear" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.08 PM (4).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.08 PM (4).jpeg" alt="Dark Smart">
+                    <div class="tip-body">
+                        <div class="tip-title">Dark Smart Casual Menswear</div>
+                        <div class="tip-text">A fitted black shirt and tailored trousers combo that blends modern minimalism with confident style.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w19" data-title="Smart and Sophisticated" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.12 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.12 PM (2).jpeg" alt="Smart Sophisticated">
+                    <div class="tip-body">
+                        <div class="tip-title">Smart and Sophisticated</div>
+                        <div class="tip-text">A classical camel blazer paired with a black turtleneck and slim trousers for a polished gentleman look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w20" data-title="Minimal yet Refined (Beige + Black)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.13 PM (3).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.13 PM (3).jpeg" alt="Minimal Refined">
+                    <div class="tip-body">
+                        <div class="tip-title">Minimal yet Refined (Beige + Black)</div>
+                        <div class="tip-text">A beige jacket layered over crisp black and white basics, creating a clean and effortlessly modern look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w21" data-title="Effortlessly Balanced (Brown + Cream)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.15 PM (3).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.15 PM (3).jpeg" alt="Effortlessly Balanced">
+                    <div class="tip-body">
+                        <div class="tip-title">Effortlessly Balanced (Brown + Cream)</div>
+                        <div class="tip-text">A rich brown shirt paired with cream trousers for a warm, relaxed and classy everyday look.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w22" data-title="Modern and Minimal (Soft Grey + White)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.15 PM (4).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 2.48.15 PM (4).jpeg" alt="Modern Minimal">
+                    <div class="tip-body">
+                        <div class="tip-title">Modern and Minimal (Soft Grey + White)</div>
+                        <div class="tip-text">A soft grey overshirt layered on white basics, creating a clean, relaxed look perfect for everyday wear.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w23" data-title="Smart Casual Perfection (Navy + Tan)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.20.46 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.20.46 PM.jpeg" alt="Smart Casual">
+                    <div class="tip-body">
+                        <div class="tip-title">Smart Casual Perfection (Navy + Tan)</div>
+                        <div class="tip-text">A navy polo paired with tan trousers for a polished yet relaxed everyday style.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w24" data-title="Cool Casual (Blue + Cream)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.20.46 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.20.46 PM (1).jpeg" alt="Cool Casual">
+                    <div class="tip-body">
+                        <div class="tip-title">Cool Casual (Blue + Cream)</div>
+                        <div class="tip-text">A ribbed blue polo with cream joggers and sneakers for an effortlessly sporty, laid-back vibe.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="w25" data-title="Fresh and Modern (Teal + Black)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.20.46 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.20.46 PM (2).jpeg" alt="Fresh Modern">
+                    <div class="tip-body">
+                        <div class="tip-title">Fresh and Modern (Teal + Black)</div>
+                        <div class="tip-text">A blue striped shirt paired with white jeans and sneakers for a crisp, clean and stylish look.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="divider"></div>
+        <!-- ETHNIC -->
+        <section id="ethnic">
+            <h2 class="section-title">Ethnic Wear — 25 Styles</h2>
+            <div class="tips-grid">
+                <div class="tip-card" data-id="e1" data-title="Black Anarkali Suit" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.48 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.48 PM.jpeg" alt="Black Anarkali">
+                    <div class="tip-body">
+                        <div class="tip-title">Black Anarkali Suit</div>
+                        <div class="tip-text">A stunning black attire enhanced with silver accents and sheer dupatta detailing.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e2" data-title="Ivory Dream Anarkali" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.48 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.48 PM (1).jpeg" alt="Ivory Anarkali">
+                    <div class="tip-body">
+                        <div class="tip-title">Ivory Dream Anarkali</div>
+                        <div class="tip-text">A soft ivory Anarkali adorned with delicate embroidery and sheer dupatta — timeless elegance and grace.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e3" data-title="Floral Elegance Sharara Set" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.49 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.49 PM (1).jpeg" alt="Floral Sharara">
+                    <div class="tip-body">
+                        <div class="tip-title">Floral Elegance Sharara Set</div>
+                        <div class="tip-text">A pastel floral sharara set with intricate lace detailing and dupatta, radiating vintage charm.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e4" data-title="Golden Glow Sharara Set" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.49 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.49 PM (2).jpeg" alt="Golden Sharara">
+                    <div class="tip-body">
+                        <div class="tip-title">Golden Glow Sharara Set</div>
+                        <div class="tip-text">A mustard-gold sharara with silver embroidery, blending festive glam with modern minimalism.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e5" data-title="White Lehenga" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.50 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.50 PM.jpeg" alt="White Lehenga">
+                    <div class="tip-body">
+                        <div class="tip-title">White Lehenga</div>
+                        <div class="tip-text">A white lehenga with golden border and silver embroidery — where tradition meets modern flair.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e6" data-title="Lilac Luxe Saree Set" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.50 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.50 PM (1).jpeg" alt="Lilac Saree">
+                    <div class="tip-body">
+                        <div class="tip-title">Lilac Luxe Saree Set</div>
+                        <div class="tip-text">A pastel lilac saree paired with matching bangles and chic accessories — modern charm meets traditional grace.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e7" data-title="Fuchsia Festive Sharara" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.51 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.51 PM.jpeg" alt="Fuchsia Sharara">
+                    <div class="tip-body">
+                        <div class="tip-title">Fuchsia Festive Sharara</div>
+                        <div class="tip-text">Bright fuchsia sharara with intricate embroidery and statement jewelry — bold, vibrant, and festive.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e8" data-title="Boho Chic Fusion Look" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.51 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.51 PM (1).jpeg" alt="Boho Fusion">
+                    <div class="tip-body">
+                        <div class="tip-title">Boho Chic Fusion Look</div>
+                        <div class="tip-text">A maroon printed crop top styled with light denim and minimal accessories — stylish casual ethnic fusion.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e9" data-title="Lavender Royal Lehenga" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.52 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.27.52 PM.jpeg" alt="Lavender Lehenga">
+                    <div class="tip-body">
+                        <div class="tip-title">Lavender Royal Lehenga</div>
+                        <div class="tip-text">Soft lavender lehenga with delicate golden work and matching accessories — ethereal elegance and poise.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e10" data-title="Royal Border (Navy + Gold)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.48.22 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 8.48.22 PM.jpeg" alt="Navy Gold Saree">
+                    <div class="tip-body">
+                        <div class="tip-title">Royal Border (Navy + Gold)</div>
+                        <div class="tip-text">Navy saree with golden border — opulent yet refined.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e11" data-title="Crimson Chill (Red Kurta + Cream Set)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.28 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.28 PM (1).jpeg" alt="Crimson Chill">
+                    <div class="tip-body">
+                        <div class="tip-title">Crimson Chill (Red Kurta + Cream Set)</div>
+                        <div class="tip-text">Bold red kurta styled with cream churidar — simple, confident, and lowkey iconic.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e12" data-title="Mocha Spark (Brown + Golden Black Saree)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.34 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.34 PM.jpeg" alt="Mocha Spark">
+                    <div class="tip-body">
+                        <div class="tip-title">Mocha Spark (Brown + Golden Black Saree)</div>
+                        <div class="tip-text">Brown-on-gold never misses — minimal fit, maximum statement.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e13" data-title="Silver Sage (Grey Set + White Kurti)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.35 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.35 PM (1).jpeg" alt="Silver Sage">
+                    <div class="tip-body">
+                        <div class="tip-title">Silver Sage (Grey Set + White Kurti)</div>
+                        <div class="tip-text">Soft grey fit with white and gold detailing — calm, classy, and giving pure elegance.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e14" data-title="Vanilla Vibe (Beige Kurta + White Kurti)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.34 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.34 PM (2).jpeg" alt="Vanilla Vibe">
+                    <div class="tip-body">
+                        <div class="tip-title">Vanilla Vibe (Beige Kurta + White Kurti)</div>
+                        <div class="tip-text">Soft tones, clean lines — the ultimate chill and classy combo.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e15" data-title="Midnight Mood (Navy + Black)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.35 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.00.35 PM (2).jpeg" alt="Midnight Mood">
+                    <div class="tip-body">
+                        <div class="tip-title">Midnight Mood (Navy + Black)</div>
+                        <div class="tip-text">Navy silk meets black finesse — sleek, modern, and totally boss energy.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e16" data-title="Smoke Drift (Grey Kurta + Ivory Pants)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.02 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.02 PM.jpeg" alt="Smoke Drift">
+                    <div class="tip-body">
+                        <div class="tip-title">Smoke Drift (Grey Kurta + Ivory Pants)</div>
+                        <div class="tip-text">Soft grey kurta with ivory bottoms — chill, clean, and effortlessly sharp.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e17" data-title="Golden Hour (Mustard Suit Set)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.02 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.02 PM (1).jpeg" alt="Golden Hour">
+                    <div class="tip-body">
+                        <div class="tip-title">Golden Hour (Mustard Suit Set)</div>
+                        <div class="tip-text">Mustard-on-mustard magic — luxe texture, boss vibe.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e18" data-title="Navy Ease (Navy Kurta + White Pants)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.02 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.02 PM (2).jpeg" alt="Navy Ease">
+                    <div class="tip-body">
+                        <div class="tip-title">Navy Ease (Navy Kurta + White Pants)</div>
+                        <div class="tip-text">Navy kurta paired clean with whites — minimal, classy, and photo-ready.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e19" data-title="Ash Aura (Beige Kurta + Cream Trousers)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.03 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.03 PM.jpeg" alt="Ash Aura">
+                    <div class="tip-body">
+                        <div class="tip-title">Ash Aura (Beige Kurta + Cream Trousers)</div>
+                        <div class="tip-text">Soft neutrals serving effortless elegance — simple never looked this good.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e20" data-title="Royal Thread (White Kurta + Blue Embroidery)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.03 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.03 PM (1).jpeg" alt="Royal Thread">
+                    <div class="tip-body">
+                        <div class="tip-title">Royal Thread (White Kurta + Blue Embroidery)</div>
+                        <div class="tip-text">Ivory base with sky-blue threadwork — calm fit with regal edge.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e21" data-title="Floral Flow (Royal Blue Kurta)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.03 PM (2).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.03 PM (2).jpeg" alt="Floral Flow">
+                    <div class="tip-body">
+                        <div class="tip-title">Floral Flow (Royal Blue Kurta)</div>
+                        <div class="tip-text">Royal blue kurta with floral print and white dots — breezy, bold, and artsy.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e22" data-title="Blush Mode (Pastel Pink Kurta Set)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.04 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.04 PM.jpeg" alt="Blush Mode">
+                    <div class="tip-body">
+                        <div class="tip-title">Blush Mode (Pastel Pink Kurta Set)</div>
+                        <div class="tip-text">Pastel pink kurta with white pajama — soft tone, strong statement.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e23" data-title="Champagne Mood (Ivory Suit Set)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.04 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.04 PM (1).jpeg" alt="Champagne Mood">
+                    <div class="tip-body">
+                        <div class="tip-title">Champagne Mood (Ivory Suit Set)</div>
+                        <div class="tip-text">Ivory suit with textured coat — clean, elegant, and camera-ready.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e24" data-title="Ivory Edge (Off-White Kurta + Coat)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.26 PM.jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.26 PM.jpeg" alt="Ivory Edge">
+                    <div class="tip-body">
+                        <div class="tip-title">Ivory Edge (Off-White Kurta + Coat)</div>
+                        <div class="tip-text">Off-white kurta with printed coat — minimal but makes an impression.</div>
+                        <div class="rating">⭐⭐⭐⭐☆</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card" data-id="e25" data-title="Golden Grit (Black Suit + Gold Design)" data-img="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.05 PM (1).jpeg">
+                    <button class="wish-btn" onclick="toggleWishlist(this)">
+                        <span class="heart-icon">🤍</span>
+                    </button>
+                    <img src="C:\Users\hs966\Downloads\WhatsApp Image 2025-10-11 at 9.26.05 PM (1).jpeg" alt="Golden Grit">
+                    <div class="tip-body">
+                        <div class="tip-title">Golden Grit (Black Suit + Gold Design)</div>
+                        <div class="tip-text">Black outfit with golden shoulder detailing — sleek, bold, and high-fashion.</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="review-btn" onclick="openReviewModal(this)">✍️ Write a Review</button>
+                        <div class="avg-stars">
+                            <span>★</span>
+                            <span class="avg-val">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CONTACT -->
+        <section id="contact" style="background:#fff; padding:60px 80px;">
+            <div class="contact-wrapper">
+                <div class="contact-left">
+                    <h2>Get in Touch</h2>
+                    <p>
+                        Have a question or feedback?<br>We'd love to hear from you!
+                    </p>
+                    <p>
+                        <strong>📞 Phone:</strong>
+                        +91 98765 43210
+                    </p>
+                    <p>
+                        <strong>📧 Email:</strong>
+                        <a href="mailto:contact@lookbook.com">contact@lookbook.com</a>
+                    </p>
+                    <p>
+                        <strong>📍 Address:</strong>
+                        Haryana, Faridabad, India
+                    </p>
+                </div>
+                <div class="contact-right">
+                    <form>
+                        <label for="cname">Your Name</label>
+                        <input type="text" id="cname" name="name" placeholder="Fashion Lookbook" required>
+                        <label for="cemail">Your Email</label>
+                        <input type="email" id="cemail" name="email" placeholder="contact@lookbook.com" required>
+                        <label for="cmsg">Message</label>
+                        <textarea id="cmsg" name="message" rows="5" placeholder="thanks for scrolling — now go style your story." required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section id="skin-analyzer">
+  <h2>Skin Tone Analyzer</h2>
+
+  <input type="file" id="imageUpload">
+  <button onclick="analyzeSkin()">Analyze</button>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <h3 id="result"></h3>
+
+  <h4>Best Colors For You:</h4>
+  <div id="suggestions"></div>
+
+  <h4>Colors To Avoid:</h4>
+  <div id="avoid"></div>
+</section>
+
+        <footer>
+            <p>&copy;2026 Fashion Lookbook • Designed with ❤</p>
+        </footer>
+        <!-- ================================================================
+       WISHLIST PANEL
+  ================================================================ -->
+        <div id="wl-overlay" onclick="closeWishlist()"></div>
+        <div id="wishlist-panel">
+            <div class="wl-header">
+                <h2>♡ My Wishlist</h2>
+                <button class="wl-close" onclick="closeWishlist()">✕</button>
+            </div>
+            <div class="wl-body" id="wl-body">
+                <div class="wl-empty" id="wl-empty">
+                    <div class="wl-empty-icon">🤍</div>
+                    <p>
+                        Your wishlist is empty.<br>Tap the heart on any look to save it!
+                    </p>
+                </div>
+            </div>
+            <div class="wl-footer">
+                <button class="wl-clear" onclick="clearWishlist()">Clear All</button>
+            </div>
+        </div>
+        <!-- ================================================================
+       REVIEW MODAL
+  ================================================================ -->
+        <div class="modal-overlay" id="review-modal">
+            <div class="modal-box">
+                <div class="modal-title">Rate this Look</div>
+                <div class="modal-outfit" id="modal-outfit-name"></div>
+                <div class="modal-label">Your Rating</div>
+                <div class="star-picker" id="star-picker">
+                    <span class="star-pick" data-val="1">★</span>
+                    <span class="star-pick" data-val="2">★</span>
+                    <span class="star-pick" data-val="3">★</span>
+                    <span class="star-pick" data-val="4">★</span>
+                    <span class="star-pick" data-val="5">★</span>
+                </div>
+                <div class="modal-label">Your Name</div>
+                <input class="modal-name-input" id="reviewer-name" type="text" placeholder="e.g. Priya S." maxlength="40"/>
+                <div class="modal-label">Your Review</div>
+                <textarea class="modal-textarea" id="reviewer-text" placeholder="Share your thoughts on this look…" maxlength="300"></textarea>
+                <!-- Existing reviews -->
+                <div id="existing-reviews"></div>
+                <div class="modal-actions">
+                    <button class="modal-cancel" onclick="closeReviewModal()">Cancel</button>
+                    <button class="modal-submit" onclick="submitReview()">Post Review</button>
+                </div>
+            </div>
+        </div>
+        <!-- Toast -->
+        <div id="toast"></div>
+        <!-- CHATBOX FAB -->
+        <button id="chat-fab" onclick="toggleChat()" aria-label="Open Maison Stylist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <div class="fab-badge" id="fab-badge">1</div>
+        </button>
+        <!-- Chat Panel -->
+        <div id="chat-panel">
+            <div class="cp-header">
+                <div class="cp-header-left">
+                    <div class="cp-avatar-wrap">
+                        <div class="cp-avatar">M</div>
+                        <div class="cp-online"></div>
+                    </div>
+                    <div>
+                        <div class="cp-name">Maison Stylist</div>
+                        <div class="cp-status" id="cp-status-text">✦ Your personal fashion guide</div>
+                    </div>
+                </div>
+                <div class="cp-actions">
+                    <button class="cp-action-btn" onclick="clearChat()" title="Clear chat">↺</button>
+                    <button class="cp-action-btn" onclick="toggleChat()" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="cp-messages" id="cp-messages">
+                <div class="date-divider">Today</div>
+            </div>
+            <div class="cp-chips" id="cp-chips"></div>
+            <div class="cp-input-row">
+                <input class="cp-input" id="cp-input" type="text" placeholder="Ask me anything about fashion…" onkeydown="if(event.key==='Enter') sendMsg()"/>
+                <button class="cp-send" onclick="sendMsg()" aria-label="Send">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a0f00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <script>
+            /* ================================================================
+     WISHLIST + REVIEWS ENGINE
+  ================================================================ */
+            const wishlist = {};
+            // { id: { title, img } }
+            const reviews = {};
+            // { id: [ { name, stars, text, date } ] }
+            let activeCardId = null;
+            let selectedStars = 0;
+
+            function toggleWishlist(btn) {
+                const card = btn.closest('.tip-card');
+                const id = card.dataset.id;
+                const title = card.dataset.title;
+                const img = card.dataset.img;
+                const heart = btn.querySelector('.heart-icon');
+
+                if (wishlist[id]) {
+                    delete wishlist[id];
+                    heart.textContent = '🤍';
+                    btn.classList.remove('wishlisted');
+                    showToast('Removed from wishlist');
+                } else {
+                    wishlist[id] = {
+                        title,
+                        img
+                    };
+                    heart.textContent = '❤️';
+                    btn.classList.add('wishlisted');
+                    btn.classList.add('pop');
+                    setTimeout( () => btn.classList.remove('pop'), 400);
+                    showToast('Added to wishlist ❤️');
+                }
+                updateWishlistCount();
+            }
+
+            function updateWishlistCount() {
+                const count = Object.keys(wishlist).length;
+                document.getElementById('wishlist-count').textContent = count;
+            }
+
+            function openWishlist() {
+                document.getElementById('wishlist-panel').classList.add('open');
+                document.getElementById('wl-overlay').classList.add('show');
+                renderWishlist();
+            }
+
+            function closeWishlist() {
+                document.getElementById('wishlist-panel').classList.remove('open');
+                document.getElementById('wl-overlay').classList.remove('show');
+            }
+
+            function renderWishlist() {
+                const body = document.getElementById('wl-body');
+                const empty = document.getElementById('wl-empty');
+                const items = Object.entries(wishlist);
+                // Remove old items (keep empty div)
+                body.querySelectorAll('.wl-item').forEach(el => el.remove());
+
+                if (items.length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+                empty.style.display = 'none';
+                items.forEach( ([id,data]) => {
+                    const div = document.createElement('div');
+                    div.className = 'wl-item';
+                    div.innerHTML = `
+        <img class="wl-item-img" src="${data.img}" alt="${data.title}" onerror="this.style.background='#f0e0d0'">
+        <div class="wl-item-info">
+          <div class="wl-item-title">${data.title}</div>
+          <div class="wl-item-desc">${getAvgStarsText(id)}</div>
+        </div>
+        <button class="wl-item-remove" onclick="removeFromWishlist('${id}', this)" title="Remove">✕</button>`;
+                    body.appendChild(div);
+                }
+                );
+            }
+
+            function removeFromWishlist(id, btn) {
+                delete wishlist[id];
+                btn.closest('.wl-item').remove();
+                // un-heart card
+                const card = document.querySelector(`.tip-card[data-id="${id}"]`);
+                if (card) {
+                    card.querySelector('.heart-icon').textContent = '🤍';
+                    card.querySelector('.wish-btn').classList.remove('wishlisted');
+                }
+                updateWishlistCount();
+                if (Object.keys(wishlist).length === 0)
+                    document.getElementById('wl-empty').style.display = 'block';
+                showToast('Removed from wishlist');
+            }
+
+            function clearWishlist() {
+                Object.keys(wishlist).forEach(id => {
+                    delete wishlist[id];
+                    const card = document.querySelector(`.tip-card[data-id="${id}"]`);
+                    if (card) {
+                        card.querySelector('.heart-icon').textContent = '🤍';
+                        card.querySelector('.wish-btn').classList.remove('wishlisted');
+                    }
+                }
+                );
+                updateWishlistCount();
+                renderWishlist();
+                showToast('Wishlist cleared');
+            }
+
+            /* ---------- REVIEWS ---------- */
+            function openReviewModal(btn) {
+                const card = btn.closest('.tip-card');
+                activeCardId = card.dataset.id;
+                document.getElementById('modal-outfit-name').textContent = card.dataset.title;
+                document.getElementById('reviewer-name').value = '';
+                document.getElementById('reviewer-text').value = '';
+                selectedStars = 0;
+                document.querySelectorAll('.star-pick').forEach(s => s.classList.remove('active'));
+                renderExistingReviews();
+                document.getElementById('review-modal').classList.add('show');
+            }
+
+            function closeReviewModal() {
+                document.getElementById('review-modal').classList.remove('show');
+                activeCardId = null;
+            }
+
+            // Star picker interaction
+            document.querySelectorAll('.star-pick').forEach(star => {
+                star.addEventListener('click', () => {
+                    selectedStars = parseInt(star.dataset.val);
+                    document.querySelectorAll('.star-pick').forEach( (s, i) => {
+                        s.classList.toggle('active', i < selectedStars);
+                    }
+                    );
+                }
+                );
+                star.addEventListener('mouseover', () => {
+                    const val = parseInt(star.dataset.val);
+                    document.querySelectorAll('.star-pick').forEach( (s, i) => {
+                        s.style.color = i < val ? '#f4a623' : '#ddd';
+                    }
+                    );
+                }
+                );
+                star.addEventListener('mouseout', () => {
+                    document.querySelectorAll('.star-pick').forEach( (s, i) => {
+                        s.style.color = i < selectedStars ? '#f4a623' : '#ddd';
+                    }
+                    );
+                }
+                );
+            }
+            );
+
+            function submitReview() {
+                if (!selectedStars) {
+                    showToast('Please select a star rating ⭐');
+                    return;
+                }
+                const name = document.getElementById('reviewer-name').value.trim() || 'Anonymous';
+                const text = document.getElementById('reviewer-text').value.trim();
+                if (!text) {
+                    showToast('Please write your review ✍️');
+                    return;
+                }
+
+                if (!reviews[activeCardId])
+                    reviews[activeCardId] = [];
+                const now = new Date();
+                reviews[activeCardId].unshift({
+                    name,
+                    stars: selectedStars,
+                    text,
+                    date: now.toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'short'
+                    })
+                });
+
+                updateCardAvg(activeCardId);
+                closeReviewModal();
+                showToast('Review posted! Thank you 🌟');
+            }
+
+            function updateCardAvg(id) {
+                const list = reviews[id];
+                if (!list || !list.length)
+                    return;
+                const avg = (list.reduce( (s, r) => s + r.stars, 0) / list.length).toFixed(1);
+                const card = document.querySelector(`.tip-card[data-id="${id}"]`);
+                if (card)
+                    card.querySelector('.avg-val').textContent = avg + ' (' + list.length + ')';
+            }
+
+            function getAvgStarsText(id) {
+                const list = reviews[id];
+                if (!list || !list.length)
+                    return 'No reviews yet';
+                const avg = (list.reduce( (s, r) => s + r.stars, 0) / list.length).toFixed(1);
+                return `★ ${avg} · ${list.length} review${list.length > 1 ? 's' : ''}`;
+            }
+
+            function renderExistingReviews() {
+                const el = document.getElementById('existing-reviews');
+                const list = reviews[activeCardId];
+                if (!list || !list.length) {
+                    el.innerHTML = '<div class="no-reviews">No reviews yet — be the first! 💬</div>';
+                    return;
+                }
+                el.innerHTML = '<div class="modal-label" style="margin-bottom:8px;">What others say</div><div class="reviews-list">' + list.map(r => `
+        <div class="review-item">
+          <div class="review-item-header">
+            <span class="reviewer-name">${r.name}</span>
+            <span class="reviewer-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+            <span class="reviewer-date">${r.date}</span>
+          </div>
+          <div class="reviewer-text">${r.text}</div>
+        </div>`).join('') + '</div>';
+            }
+
+            /* ---------- TOAST ---------- */
+            function showToast(msg) {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                setTimeout( () => t.classList.remove('show'), 2200);
+            }
+
+            // Close modal on overlay click
+            document.getElementById('review-modal').addEventListener('click', function(e) {
+                if (e.target === this)
+                    closeReviewModal();
+            });
+
+            /* ================================================================
+     ADVANCED CHAT ENGINE (unchanged from original)
+  ================================================================ */
+            (function() {
+                const state = {
+                    open: false,
+                    step: 'greeting',
+                    userName: '',
+                    styleVibe: '',
+                    occasion: '',
+                    gender: '',
+                    msgCount: 0,
+                    lastTopic: '',
+                    awaitingName: false,
+                    awaitingFeedback: false
+                };
+                const KB = {
+                    western_women: [{
+                        title: 'Bold Contrast (White + Black)',
+                        desc: 'White knit crop sweater + black slit skirt. Minimal accessories, maximum impact.',
+                        mood: 'glam'
+                    }, {
+                        title: 'Romantic Charm (Pink + Blue)',
+                        desc: 'Mauve off-shoulder top + wide-leg jeans + pastel accessories. Soft, feminine, 5-star rated.',
+                        mood: 'casual'
+                    }, {
+                        title: 'Casual Chic (White + Denim)',
+                        desc: 'White collared top + high waist denim maxi skirt. Timeless and fresh.',
+                        mood: 'casual'
+                    }, {
+                        title: 'Fresh Summer Vibe (Blue Tones)',
+                        desc: 'Blue printed top + denim skirt + silver accessories. Cool and effortless.',
+                        mood: 'casual'
+                    }, {
+                        title: 'Trendy Street Style (Black & White)',
+                        desc: 'Black crop top + plaid trousers + white sneakers. Minimal accessories, max attitude.',
+                        mood: 'glam'
+                    }, ],
+                    western_men: [{
+                        title: 'Effortlessly Balanced (Brown + Cream)',
+                        desc: 'Rich brown shirt + cream trousers. Warm, relaxed, 5-star rated.',
+                        mood: 'casual'
+                    }, {
+                        title: 'Smart & Sophisticated',
+                        desc: 'Camel blazer + black turtleneck + slim trousers. Polished modern gentleman.',
+                        mood: 'formal'
+                    }, {
+                        title: 'Cool Casual (Blue + Cream)',
+                        desc: 'Ribbed blue polo + cream joggers + sneakers. Sporty, laid-back.',
+                        mood: 'casual'
+                    }, {
+                        title: 'Timeless Sophistication (Navy + Black)',
+                        desc: 'Navy strapless gown + classic black suit. Designed for upscale events.',
+                        mood: 'formal'
+                    }, {
+                        title: 'Minimal yet Refined (Beige + Black)',
+                        desc: 'Beige jacket over crisp black and white basics. Clean and effortlessly modern.',
+                        mood: 'formal'
+                    }, ],
+                    ethnic_women: [{
+                        title: 'Fuchsia Festive Sharara',
+                        desc: 'Bright fuchsia sharara + intricate embroidery + statement jewelry. Bold and full of festive spirit.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Golden Glow Sharara Set',
+                        desc: 'Mustard-gold sharara + silver embroidery. Festive glam meets modern minimalism.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Lavender Royal Lehenga',
+                        desc: 'Soft lavender lehenga + golden work + shrug. Ethereal elegance and poise.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Ivory Dream Anarkali',
+                        desc: 'Soft ivory Anarkali + delicate embroidery + sheer dupatta. Timeless elegance.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Lilac Luxe Saree Set',
+                        desc: 'Pastel lilac saree + matching bangles + chic accessories. Modern charm meets tradition.',
+                        mood: 'ethnic'
+                    }, ],
+                    ethnic_men: [{
+                        title: 'Golden Hour (Mustard Suit Set)',
+                        desc: 'Mustard-on-mustard — luxe texture, boss vibe. 5-star rated.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Royal Thread (White + Blue Embroidery)',
+                        desc: 'Ivory base + sky-blue threadwork. Calm fit with a regal edge.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Midnight Mood (Navy + Black)',
+                        desc: 'Navy silk meets black finesse. Sleek, modern, total boss energy.',
+                        mood: 'ethnic'
+                    }, {
+                        title: 'Champagne Mood (Ivory Suit Set)',
+                        desc: 'Ivory suit + textured coat. Clean, elegant, camera-ready.',
+                        mood: 'formal'
+                    }, {
+                        title: 'Ash Aura (Beige Kurta + Cream Trousers)',
+                        desc: 'Soft neutrals — effortless elegance. Simple never looked this good.',
+                        mood: 'casual'
+                    }, ],
+                    couple: [{
+                        title: 'Classy Couple (Black + White / Beige + Black)',
+                        desc: 'She in black off-shoulder + white trousers, he in beige + dark pants. Simple, elegant, coordinated.',
+                        mood: 'couple'
+                    }, {
+                        title: 'Soft Elegant Couple (Blue Floral + Black)',
+                        desc: 'She in black floral dress, he in black shirt + beige trousers. Classy, fresh, balanced.',
+                        mood: 'couple'
+                    }, {
+                        title: 'Chic Couple Look (Grey + White)',
+                        desc: 'She in puff-sleeve top + trousers, he in satin shirt. Effortlessly modern.',
+                        mood: 'couple'
+                    }, {
+                        title: 'Mocha Spark (Brown + Golden Saree)',
+                        desc: 'Brown-on-gold combo. Minimal fits, maximum statement together.',
+                        mood: 'couple'
+                    }, ],
+                };
+                const occasions = {
+                    wedding: {
+                        label: 'Wedding / Sangeet',
+                        emoji: '💍'
+                    },
+                    office: {
+                        label: 'Office / Formal',
+                        emoji: '💼'
+                    },
+                    date: {
+                        label: 'Date Night',
+                        emoji: '🌙'
+                    },
+                    festival: {
+                        label: 'Festival / Puja',
+                        emoji: '🪔'
+                    },
+                    casual: {
+                        label: 'Casual Outing',
+                        emoji: '☀️'
+                    },
+                    party: {
+                        label: 'Party / Nightout',
+                        emoji: '🎉'
+                    }
+                };
+                const flows = {
+                    greeting: {
+                        messages: ["Hey there! 👋 Welcome to the Lookbook.", "I'm Maison, your personal style guide. I know every look in this collection inside-out — from ethnic lehengas to western streetwear.", "Before I give you my best picks, can I ask your name? 😊"]
+                    },
+                    askGender: {
+                        messages: (name) => [`Nice to meet you, ${name}! ✨`, "Tell me — are you shopping for yourself, or someone special?"],
+                        chips: [{
+                            label: "👩 For me (women's)",
+                            value: 'women',
+                            cls: 'vibe-glam'
+                        }, {
+                            label: "👨 For me (men's)",
+                            value: 'men',
+                            cls: 'vibe-formal'
+                        }, {
+                            label: '👫 Couple looks',
+                            value: 'couple',
+                            cls: 'vibe-couple'
+                        }, {
+                            label: '🛍️ Just browsing',
+                            value: 'browse',
+                            cls: ''
+                        }]
+                    },
+                    askVibe: {
+                        messages: () => {
+                            const g = ['Love it!', 'Perfect!', 'Great choice!', 'Awesome!'];
+                            return [g[Math.floor(Math.random() * g.length)] + ' What vibe are you going for today? ✨']
+                        }
+                        ,
+                        chips: [{
+                            label: '✨ Glam & Bold',
+                            value: 'glam',
+                            cls: 'vibe-glam'
+                        }, {
+                            label: '😎 Casual & Chill',
+                            value: 'casual',
+                            cls: 'vibe-casual'
+                        }, {
+                            label: '🏛️ Ethnic & Royal',
+                            value: 'ethnic',
+                            cls: 'vibe-ethnic'
+                        }, {
+                            label: '💼 Smart Formal',
+                            value: 'formal',
+                            cls: 'vibe-formal'
+                        }, {
+                            label: '💕 Romantic',
+                            value: 'romantic',
+                            cls: 'vibe-glam'
+                        }]
+                    },
+                    askOccasion: {
+                        messages: () => ["And what's the occasion? This helps me find your perfect look! 🎯"]
+                    },
+                    recommend: {
+                        build: () => {
+                            const {gender, styleVibe, occasion} = state;
+                            let pool = [];
+                            if (gender === 'couple') {
+                                pool = KB.couple;
+                            } else if (gender === 'women') {
+                                pool = styleVibe === 'ethnic' ? KB.ethnic_women : KB.western_women;
+                            } else if (gender === 'men') {
+                                pool = styleVibe === 'ethnic' ? KB.ethnic_men : KB.western_men;
+                            } else {
+                                pool = [...KB.western_women.slice(0, 2), ...KB.western_men.slice(0, 2)];
+                            }
+                            const filtered = pool.filter(p => p.mood === styleVibe || p.mood === 'couple');
+                            const picks = (filtered.length >= 2 ? filtered : pool).slice(0, 3);
+                            const om = {
+                                wedding: 'a wedding',
+                                office: 'the office',
+                                date: 'a date night',
+                                festival: 'a festival',
+                                casual: 'a casual outing',
+                                party: 'a night out'
+                            };
+                            return {
+                                picks,
+                                occ: om[occasion] || 'your event'
+                            };
+                        }
+                    }
+                };
+                function getTime() {
+                    return new Date().toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+                function scrollBottom() {
+                    const b = document.getElementById('cp-messages');
+                    setTimeout( () => b.scrollTop = b.scrollHeight, 60);
+                }
+                function setChips(chips) {
+                    const el = document.getElementById('cp-chips');
+                    el.innerHTML = '';
+                    chips.forEach(c => {
+                        const btn = document.createElement('button');
+                        btn.className = 'chip ' + (c.cls || '');
+                        btn.textContent = c.label;
+                        btn.onclick = () => handleChip(c);
+                        el.appendChild(btn);
+                    }
+                    );
+                }
+                function clearChips() {
+                    document.getElementById('cp-chips').innerHTML = '';
+                }
+                function setStatus(txt) {
+                    document.getElementById('cp-status-text').textContent = txt;
+                }
+                function appendBotMsg(text, delay=0, withAvatar=true) {
+                    return new Promise(resolve => {
+                        setTimeout( () => {
+                            const box = document.getElementById('cp-messages');
+                            const row = document.createElement('div');
+                            row.className = 'cm bot';
+                            const av = withAvatar ? `<div class="cm-av">M</div>` : `<div class="cm-av hidden">M</div>`;
+                            row.innerHTML = `${av}<div class="cm-col"><div class="cm-bubble bot-b">${text}</div><span class="cm-time">${getTime()}</span></div>`;
+                            box.appendChild(row);
+                            scrollBottom();
+                            resolve();
+                        }
+                        , delay);
+                    }
+                    );
+                }
+                function appendUserMsg(text) {
+                    const box = document.getElementById('cp-messages');
+                    const row = document.createElement('div');
+                    row.className = 'cm user';
+                    row.innerHTML = `<div class="cm-av u">You</div><div class="cm-col"><div class="cm-bubble usr-b">${text}</div><span class="cm-time">${getTime()}</span></div>`;
+                    box.appendChild(row);
+                    scrollBottom();
+                }
+                function showTyping() {
+                    const box = document.getElementById('cp-messages');
+                    const row = document.createElement('div');
+                    row.className = 'typing-row';
+                    row.id = 'typing-indicator';
+                    row.innerHTML = `<div class="cm-av">M</div><div class="typing-bubble"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>`;
+                    box.appendChild(row);
+                    scrollBottom();
+                }
+                function hideTyping() {
+                    const el = document.getElementById('typing-indicator');
+                    if (el)
+                        el.remove();
+                }
+                function appendCard(pick) {
+                    const box = document.getElementById('cp-messages');
+                    const card = document.createElement('div');
+                    card.className = 'suggestion-card';
+                    card.innerHTML = `<div class="sc-label">✦ Recommended Look</div><div class="sc-title">${pick.title}</div><div class="sc-desc">${pick.desc}</div><div class="sc-link" onclick="scrollToSection()">View in lookbook →</div>`;
+                    box.appendChild(card);
+                    scrollBottom();
+                }
+                function appendReactions() {
+                    const box = document.getElementById('cp-messages');
+                    const row = document.createElement('div');
+                    row.className = 'reaction-row';
+                    row.innerHTML = `<span style="font-size:11px;color:var(--chat-muted);align-self:center;">Was this helpful?</span><button class="reaction-btn" onclick="handleReaction(this,'👍 Yes!')">👍 Yes</button><button class="reaction-btn" onclick="handleReaction(this,'👎 Not quite')">👎 Not quite</button><button class="reaction-btn" onclick="handleReaction(this,'💬 More picks')">💬 More</button>`;
+                    box.appendChild(row);
+                    scrollBottom();
+                }
+                async function startGreeting() {
+                    const msgs = flows.greeting.messages;
+                    showTyping();
+                    await d(900);
+                    hideTyping();
+                    await appendBotMsg(msgs[0]);
+                    showTyping();
+                    await d(700);
+                    hideTyping();
+                    await appendBotMsg(msgs[1], 0, false);
+                    showTyping();
+                    await d(800);
+                    hideTyping();
+                    await appendBotMsg(msgs[2], 0, false);
+                    state.step = 'awaitName';
+                }
+                async function handleNameGiven(name) {
+                    state.userName = name;
+                    state.step = 'askGender';
+                    const msgs = flows.askGender.messages(name);
+                    showTyping();
+                    await d(600);
+                    hideTyping();
+                    await appendBotMsg(msgs[0]);
+                    showTyping();
+                    await d(500);
+                    hideTyping();
+                    await appendBotMsg(msgs[1], 0, false);
+                    setChips(flows.askGender.chips);
+                }
+                async function handleGender(val) {
+                    state.gender = val;
+                    clearChips();
+                    if (val === 'browse') {
+                        state.step = 'freeChat';
+                        showTyping();
+                        await d(700);
+                        hideTyping();
+                        await appendBotMsg(`No worries! Feel free to ask me anything — trends, outfit tips, color combos, you name it. 😊`);
+                        setChips([{
+                            label: '🌸 Spring trends',
+                            value: 'spring trends'
+                        }, {
+                            label: '👗 Top ethnic picks',
+                            value: 'ethnic picks'
+                        }, {
+                            label: '💑 Couple looks',
+                            value: 'couple looks'
+                        }, {
+                            label: '🎨 Color advice',
+                            value: 'color advice'
+                        }]);
+                        return;
+                    }
+                    if (val === 'couple') {
+                        state.step = 'askOccasion';
+                        showTyping();
+                        await d(700);
+                        hideTyping();
+                        await appendBotMsg(`Aww, couple goals! 💑 I have some gorgeous coordinated looks. What's the occasion?`);
+                        setChips(Object.entries(occasions).map( ([k,v]) => ({
+                            label: v.emoji + ' ' + v.label,
+                            value: k,
+                            cls: ''
+                        })));
+                        return;
+                    }
+                    state.step = 'askVibe';
+                    const msgs = flows.askVibe.messages();
+                    showTyping();
+                    await d(600);
+                    hideTyping();
+                    await appendBotMsg(msgs[0]);
+                    setChips(flows.askVibe.chips);
+                }
+                async function handleVibe(val) {
+                    state.styleVibe = val;
+                    clearChips();
+                    state.step = 'askOccasion';
+                    showTyping();
+                    await d(500);
+                    hideTyping();
+                    await appendBotMsg(flows.askOccasion.messages()[0]);
+                    setChips(Object.entries(occasions).map( ([k,v]) => ({
+                        label: v.emoji + ' ' + v.label,
+                        value: k,
+                        cls: ''
+                    })));
+                }
+                async function handleOccasion(val) {
+                    state.occasion = val;
+                    clearChips();
+                    state.step = 'recommending';
+                    setStatus('✦ Finding your looks…');
+                    const occ = occasions[val];
+                    showTyping();
+                    await d(800);
+                    hideTyping();
+                    await appendBotMsg(`${occ.emoji} ${occ.label} — great pick! Let me pull my top 3 looks for you…`);
+                    showTyping();
+                    await d(1200);
+                    hideTyping();
+                    const {picks, occ: occLabel} = flows.recommend.build();
+                    await appendBotMsg(`Here are my top picks for ${occLabel}${state.userName ? ', ' + state.userName : ''} ✨`, 0, true);
+                    for (let i = 0; i < picks.length; i++) {
+                        await d(300);
+                        appendCard(picks[i]);
+                    }
+                    await d(400);
+                    await appendBotMsg(`These are hand-picked from our lookbook. Scroll up to browse the full collection — you might fall in love with something else too! 💛`, 0, false);
+                    appendReactions();
+                    state.step = 'postRecommend';
+                    setStatus('✦ Your personal fashion guide');
+                    setChips([{
+                        label: '🔄 Different vibe',
+                        value: 'restart vibe'
+                    }, {
+                        label: '💑 Couple looks',
+                        value: 'couple looks'
+                    }, {
+                        label: '🎨 Color advice',
+                        value: 'color advice'
+                    }, {
+                        label: '📦 New arrivals',
+                        value: 'new arrivals'
+                    }]);
+                }
+                function handleReaction(btn, val) {
+                    btn.parentElement.querySelectorAll('.reaction-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const box = document.getElementById('cp-messages');
+                    const row = document.createElement('div');
+                    row.className = 'cm user';
+                    row.innerHTML = `<div class="cm-av u">You</div><div class="cm-col"><div class="cm-bubble usr-b">${val}</div><span class="cm-time">${getTime()}</span></div>`;
+                    box.appendChild(row);
+                    scrollBottom();
+                    if (val.includes('Yes')) {
+                        setTimeout( () => appendBotMsg(`So glad I could help, ${state.userName || 'gorgeous'}! 🎉 Style confidently — you've got this.`, 0, true), 700);
+                    } else if (val.includes('Not quite')) {
+                        setTimeout(async () => {
+                            showTyping();
+                            await d(700);
+                            hideTyping();
+                            await appendBotMsg(`No worries! Let me try again. What didn't feel right — the style, the occasion, or the colour palette?`);
+                            setChips([{
+                                label: '🎨 Wrong colours',
+                                value: 'restart vibe'
+                            }, {
+                                label: '👗 Wrong style',
+                                value: 'restart gender'
+                            }, {
+                                label: '📅 Wrong occasion',
+                                value: 'restart occasion'
+                            }]);
+                        }
+                        , 400);
+                    } else {
+                        setTimeout(async () => {
+                            showTyping();
+                            await d(700);
+                            hideTyping();
+                            const extras = state.gender === 'couple' ? KB.couple : (state.gender === 'women' ? KB.western_women : KB.western_men);
+                            await appendBotMsg(`Here are a couple more you might love ✨`);
+                            extras.slice(3, 5).forEach(p => appendCard(p));
+                        }
+                        , 400);
+                    }
+                }
+                const nlpMap = [{
+                    patterns: ['hello', 'hi', 'hey', 'hola', 'hii'],
+                    reply: () => `Hey ${state.userName || 'there'}! 😊 What can I help you style today?`,
+                    chips: [{
+                        label: '👗 Get outfit picks',
+                        value: 'outfit picks'
+                    }, {
+                        label: '🎨 Color advice',
+                        value: 'color advice'
+                    }, {
+                        label: '💑 Couple looks',
+                        value: 'couple looks'
+                    }]
+                }, {
+                    patterns: ['spring', 'summer', 'season', 'trend'],
+                    reply: () => `This season is all about **soft tailoring** — fluid wide-leg trousers, oversized blazers in warm ivory, and delicate floral shirting. Earthy neutrals paired with pastel accents are everywhere right now. 🌸`,
+                    chips: [{
+                        label: 'Show me western',
+                        value: 'western picks'
+                    }, {
+                        label: 'Show me ethnic',
+                        value: 'ethnic picks'
+                    }]
+                }, {
+                    patterns: ['lehenga'],
+                    reply: () => `Our top lehengas:\n\n• **Lavender Royal Lehenga** — golden work, ethereal and graceful\n• **Golden Glow Sharara Set** — mustard-gold with silver embroidery for festive glam\n• **White Lehenga** — golden border + silver embroidery, perfect for fusion looks 🤍`,
+                    chips: []
+                }, {
+                    patterns: ['saree', 'sari'],
+                    reply: () => `Saree picks from our lookbook:\n\n• **Lilac Luxe Saree** — pastel charm with modern accessories\n• **Royal Border (Navy + Gold)** — opulent and timeless\n• **Mocha Spark** — brown shirt paired with a golden-black saree for maximum impact ✨`,
+                    chips: []
+                }, {
+                    patterns: ['kurta', 'kurti', 'salwar'],
+                    reply: () => `Our best kurta combos:\n\n• **Royal Thread** — white kurta + sky-blue embroidery, calm & regal\n• **Golden Hour** — mustard-on-mustard, boss vibes 💛\n• **Blush Mode** — pastel pink kurta + white pajama, soft & strong`,
+                    chips: []
+                }, {
+                    patterns: ['couple', 'partner', 'boyfriend', 'girlfriend', 'husband', 'wife'],
+                    reply: () => `Couple goals! 💑 My top coordinated looks:\n\n• **Classy Couple** — black + white for her, beige + dark for him\n• **Soft Elegant** — floral dress + black shirt combo\n• **Mocha Spark** — brown + golden saree, a stunning pair together`,
+                    chips: [{
+                        label: 'All couple looks',
+                        value: 'all couples'
+                    }]
+                }, {
+                    patterns: ['color', 'colour', 'combination', 'palette', 'what goes with'],
+                    reply: () => `Color theory for fashion:\n\n• **Neutrals (beige + cream)** — effortless everyday elegance\n• **Contrast (navy + white)** — crisp and timeless\n• **Tonal (mustard + gold)** — luxe and editorial\n• **Earthy (brown + olive)** — warm, modern, sophisticated 🎨`,
+                    chips: [{
+                        label: 'Earthy tones',
+                        value: 'earthy tones'
+                    }, {
+                        label: 'Bold contrast',
+                        value: 'bold contrast'
+                    }]
+                }, {
+                    patterns: ['wedding', 'sangeet', 'shaadi', 'ceremony'],
+                    reply: () => `For weddings I'd recommend:\n\n• **Fuchsia Festive Sharara** — bold, vibrant, high-impact\n• **Golden Glow Sharara** — mustard gold, festive perfection\n• **Lavender Royal Lehenga** — soft, ethereal, unforgettable\n\nFor the groom side: **Golden Hour Mustard Suit** or **Royal Thread Kurta** 💍`,
+                    chips: []
+                }, {
+                    patterns: ['party', 'night out', 'nightout', 'club'],
+                    reply: () => `Night out picks 🎉:\n\n• **Trendy Street Style** — black crop top + plaid trousers, major attitude\n• **Bold Contrast** — white knit + black slit skirt, instantly iconic\n• **Midnight Mood** — navy silk + black, sleek boss energy`,
+                    chips: []
+                }, {
+                    patterns: ['office', 'work', 'formal', 'professional'],
+                    reply: () => `Smart office looks 💼:\n\n• **Timeless Sophistication** — navy gown + black suit for important meetings\n• **Smart & Sophisticated** — camel blazer + black turtleneck, modern gentleman\n• **Minimal yet Refined** — beige jacket over black + white, clean authority`,
+                    chips: []
+                }, {
+                    patterns: ['casual', 'everyday', 'outing', 'day out'],
+                    reply: () => `Everyday casual picks ☀️:\n\n• **Casual Streetwear (Blue on Blue)** — sky shirt + navy pants, balanced and cool\n• **Casual Chic (White + Denim)** — timeless and fresh\n• **Cool Casual (Blue + Cream)** — sporty polo + cream joggers, easy vibe`,
+                    chips: []
+                }, {
+                    patterns: ['thank', 'thanks', 'helpful', 'great', 'amazing', 'love it'],
+                    reply: () => `You're so welcome, ${state.userName || 'darling'}! 🥰 Go own that look — fashion is all about how it makes you feel!`,
+                    chips: [{
+                        label: 'Find more looks',
+                        value: 'outfit picks'
+                    }]
+                }, {
+                    patterns: ['bye', 'goodbye', 'see you', 'ciao', 'ttyl'],
+                    reply: () => `Bye ${state.userName || 'gorgeous'}! 💛 Come back anytime — style is always in season. ✨`,
+                    chips: []
+                }, {
+                    patterns: ['wishlist'],
+                    reply: () => `You can save your favourite looks by tapping the ❤️ heart on any outfit card! Then click "Wishlist" in the top nav to view them all. 🛍️`,
+                    chips: []
+                }, {
+                    patterns: ['review', 'rating', 'rate'],
+                    reply: () => `To leave a review, click "✍️ Write a Review" on any outfit card. You can rate it and share your thoughts — your feedback helps others style better! ⭐`,
+                    chips: []
+                }, {
+                    patterns: ['restart', 'start over', 'reset', 'again'],
+                    reply: () => {
+                        state.step = 'freeChat';
+                        return `Of course! Let's start fresh. What are you looking for? 😊`;
+                    }
+                    ,
+                    chips: [{
+                        label: '👗 Get outfit picks',
+                        value: 'outfit picks'
+                    }, {
+                        label: '🌸 Trends',
+                        value: 'spring trends'
+                    }, {
+                        label: '💑 Couple looks',
+                        value: 'couple looks'
+                    }]
+                }, {
+                    patterns: ['new arrival', 'new collection', 'latest', "what's new"],
+                    reply: () => `Our latest highlights ✨:\n\n• **Rust-Brown Coord Set** — versatile day-to-night\n• **Champagne Mood Ivory Suit** — camera-ready every time\n• **Golden Grit** — black + gold shoulder detailing, high-fashion energy`,
+                    chips: []
+                }, ];
+                function matchNLP(text) {
+                    const lower = text.toLowerCase();
+                    for (const e of nlpMap) {
+                        if (e.patterns.some(p => lower.includes(p)))
+                            return e;
+                    }
+                    return null;
+                }
+                const fallbacks = [ (n) => `Hmm, I didn't quite catch that, ${n || 'friend'}. Could you tell me more? You can ask about specific styles, occasions, colours, or I can restart your style quiz! 😊`, (n) => `I want to help you find the perfect look! Try asking about lehengas, sarees, couple looks, colour combos, or specific occasions like weddings or parties 🎯`, (n) => `Great question! I'm still learning some topics. For now, try: "show me wedding looks", "colour advice", or "couple style ideas" ✨`];
+                let fallbackIdx = 0;
+                async function handleChip(chip) {
+                    appendUserMsg(chip.label);
+                    clearChips();
+                    if (state.step === 'awaitName') {
+                        await handleNameGiven(chip.value || chip.label);
+                        return;
+                    }
+                    if (state.step === 'askGender') {
+                        await handleGender(chip.value);
+                        return;
+                    }
+                    if (state.step === 'askVibe') {
+                        await handleVibe(chip.value);
+                        return;
+                    }
+                    if (state.step === 'askOccasion' || state.step === 'recommending') {
+                        if (Object.keys(occasions).includes(chip.value)) {
+                            await handleOccasion(chip.value);
+                            return;
+                        }
+                    }
+                    if (chip.value === 'restart vibe') {
+                        state.step = 'askVibe';
+                        showTyping();
+                        await d(500);
+                        hideTyping();
+                        await appendBotMsg(`Let's find a different vibe! ✨`);
+                        setChips(flows.askVibe.chips);
+                        return;
+                    }
+                    if (chip.value === 'restart gender') {
+                        state.step = 'askGender';
+                        showTyping();
+                        await d(500);
+                        hideTyping();
+                        await appendBotMsg(`No problem! Who are we styling? 👗`);
+                        setChips(flows.askGender.chips);
+                        return;
+                    }
+                    if (chip.value === 'restart occasion') {
+                        state.step = 'askOccasion';
+                        showTyping();
+                        await d(500);
+                        hideTyping();
+                        await appendBotMsg(`Let's pick a different occasion 🎯`);
+                        setChips(Object.entries(occasions).map( ([k,v]) => ({
+                            label: v.emoji + ' ' + v.label,
+                            value: k,
+                            cls: ''
+                        })));
+                        return;
+                    }
+                    if (chip.value === 'outfit picks') {
+                        state.step = 'askGender';
+                        showTyping();
+                        await d(500);
+                        hideTyping();
+                        await appendBotMsg(`Let's find you the perfect outfit! Who are we dressing? 😊`);
+                        setChips(flows.askGender.chips);
+                        return;
+                    }
+                    await processText(chip.value);
+                }
+                async function processText(text) {
+                    showTyping();
+                    const t = 600 + Math.random() * 700;
+                    await d(t);
+                    hideTyping();
+                    const match = matchNLP(text);
+                    if (match) {
+                        const reply = typeof match.reply === 'function' ? match.reply() : match.reply;
+                        await appendBotMsg(reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'));
+                        if (match.chips && match.chips.length)
+                            setChips(match.chips);
+                        else
+                            setChips([{
+                                label: '🔄 Try something else',
+                                value: 'outfit picks'
+                            }, {
+                                label: '💬 Keep chatting',
+                                value: 'keep chatting'
+                            }]);
+                    } else {
+                        await appendBotMsg(fallbacks[fallbackIdx % fallbacks.length](state.userName));
+                        fallbackIdx++;
+                        setChips([{
+                            label: '👗 Get outfit picks',
+                            value: 'outfit picks'
+                        }, {
+                            label: '🎨 Color advice',
+                            value: 'color advice'
+                        }, {
+                            label: '💑 Couple looks',
+                            value: 'couple looks'
+                        }, {
+                            label: '🔄 Start quiz',
+                            value: 'restart gender'
+                        }]);
+                    }
+                }
+                async function sendMsg() {
+                    const input = document.getElementById('cp-input');
+                    const text = input.value.trim();
+                    if (!text)
+                        return;
+                    input.value = '';
+                    clearChips();
+                    appendUserMsg(text);
+                    state.msgCount++;
+                    if (state.step === 'awaitName') {
+                        const name = text.charAt(0).toUpperCase() + text.slice(1).split(' ')[0];
+                        await handleNameGiven(name);
+                        return;
+                    }
+                    if (state.step === 'askGender') {
+                        const g = inferGender(text);
+                        if (g) {
+                            await handleGender(g);
+                            return;
+                        }
+                    }
+                    if (state.step === 'askVibe') {
+                        const v = inferVibe(text);
+                        if (v) {
+                            await handleVibe(v);
+                            return;
+                        }
+                    }
+                    if (state.step === 'askOccasion') {
+                        const o = inferOccasion(text);
+                        if (o) {
+                            await handleOccasion(o);
+                            return;
+                        }
+                    }
+                    await processText(text);
+                }
+                function inferGender(t) {
+                    const l = t.toLowerCase();
+                    if (l.match(/\bwom|girl|female|her|ladies|saree|lehenga\b/))
+                        return 'women';
+                    if (l.match(/\bman|men|male|guy|him|groom|sherwani|kurta\b/))
+                        return 'men';
+                    if (l.match(/\bcouple|together|partner|both\b/))
+                        return 'couple';
+                    return null;
+                }
+                function inferVibe(t) {
+                    const l = t.toLowerCase();
+                    if (l.match(/glam|bold|statement|dramatic/))
+                        return 'glam';
+                    if (l.match(/casual|chill|relax|simple|easy/))
+                        return 'casual';
+                    if (l.match(/ethnic|traditional|desi|indian|festive/))
+                        return 'ethnic';
+                    if (l.match(/formal|office|work|professional|smart/))
+                        return 'formal';
+                    if (l.match(/romantic|soft|gentle|love|date/))
+                        return 'romantic';
+                    return null;
+                }
+                function inferOccasion(t) {
+                    const l = t.toLowerCase();
+                    if (l.match(/wedding|sangeet|shaadi/))
+                        return 'wedding';
+                    if (l.match(/office|work|formal|job/))
+                        return 'office';
+                    if (l.match(/date|dinner|evening out/))
+                        return 'date';
+                    if (l.match(/festival|puja|diwali|eid/))
+                        return 'festival';
+                    if (l.match(/casual|everyday|outing|day/))
+                        return 'casual';
+                    if (l.match(/party|night|club|celebration/))
+                        return 'party';
+                    return null;
+                }
+                function d(ms) {
+                    return new Promise(r => setTimeout(r, ms));
+                }
+                function scrollToSection() {
+                    const el = document.getElementById('lookbook');
+                    if (el)
+                        el.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                }
+                function clearChat() {
+                    const box = document.getElementById('cp-messages');
+                    box.innerHTML = '<div class="date-divider">Today</div>';
+                    clearChips();
+                    Object.assign(state, {
+                        step: 'greeting',
+                        userName: '',
+                        styleVibe: '',
+                        occasion: '',
+                        gender: '',
+                        msgCount: 0,
+                        awaitingName: false
+                    });
+                    startGreeting();
+                }
+                function toggleChat() {
+                    state.open = !state.open;
+                    document.getElementById('chat-panel').classList.toggle('open', state.open);
+                    document.getElementById('chat-fab').classList.toggle('open', state.open);
+                    if (state.open) {
+                        document.getElementById('fab-badge').style.display = 'none';
+                        if (state.step === 'greeting' && document.getElementById('cp-messages').children.length <= 1) {
+                            setTimeout(startGreeting, 300);
+                        }
+                        setTimeout( () => document.getElementById('cp-input').focus(), 400);
+                    }
+                }
+                window.toggleChat = toggleChat;
+                window.sendMsg = sendMsg;
+                window.clearChat = clearChat;
+                window.handleReaction = handleReaction;
+                window.scrollToSection = scrollToSection;
+            }
+            )();
+        </script>
+        
+<script>
+function analyzeSkin() {
+  let file = document.getElementById("imageUpload").files[0];
+  if (!file) {
+    alert("Upload image first");
+    return;
+  }
+
+  let img = new Image();
+  let reader = new FileReader();
+
+  reader.onload = function(e) {
+    img.src = e.target.result;
+  };
+
+  img.onload = function() {
+    let canvas = document.getElementById("canvas");
+    let ctx = canvas.getContext("2d");
+
+    canvas.width = img.width;
+    canvas.height = img.height;
+
+    ctx.drawImage(img, 0, 0);
+
+    let data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+    let r = 0, g = 0, b = 0, count = 0;
+
+    for (let i = 0; i < data.length; i += 40) {
+      r += data[i];
+      g += data[i + 1];
+      b += data[i + 2];
+      count++;
+    }
+
+    r /= count;
+    g /= count;
+    b /= count;
+
+    let tone = "";
+
+    if (r > 200 && g > 170) {
+      tone = "Fair";
+    } else if (r > 150) {
+      tone = "Medium";
+    } else {
+      tone = "Dark";
+    }
+
+    document.getElementById("result").innerText = "Skin Tone: " + tone;
+
+    showSuggestions(tone);
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function showSuggestions(tone) {
+
+  const suggestions = document.getElementById("suggestions");
+  const avoid = document.getElementById("avoid");
+
+  suggestions.innerHTML = "";
+  avoid.innerHTML = "";
+
+  const goodColors = {
+    Fair: ["red","pink","purple","coral","magenta","salmon"],
+    Medium: ["orange","green","brown","olive","teal","chocolate"],
+    Dark: ["yellow","blue","cyan","gold","lime","deepskyblue"]
+  };
+
+  const badColors = {
+  Fair: ["black","gray","maroon","navy","darkgreen"],
+  Medium: ["black","purple","darkred","indigo","darkblue"],
+  Dark: ["black","brown","darkred","midnightblue","darkslategray"]
+
+  };
+
+  // GOOD COLORS
+  goodColors[tone].forEach(c => {
+    let box = document.createElement("div");
+    box.className = "color-box";
+    box.style.backgroundColor = c;
+    box.style.border = "1px solid #000";  // 👈 added visibility
+    suggestions.appendChild(box);
+  });
+
+  // AVOID COLORS
+  badColors[tone].forEach(c => {
+    let box = document.createElement("div");
+    box.className = "avoid-box";
+    box.style.backgroundColor = c;
+    box.style.border = "2px solid red";  // 👈 FORCE visible
+    avoid.appendChild(box);
+  });
+}
+</script>
+    </body>
+</html>
